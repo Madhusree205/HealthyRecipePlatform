@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Recipe - Healthy Recipe Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-leaf"></i> Healthy Recipe Platform
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/dashboard">Dashboard</a>
+                <a class="nav-link" href="/recipes">Recipes</a>
+                <form method="post" action="/logout" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mt-4">
+        <a href="/dashboard" class="btn btn-outline-secondary mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4><i class="fas fa-plus"></i> Create New Recipe</h4>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+                        
+                        <form th:action="@{/recipes/create}" th:object="${recipeDto}" method="post">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Recipe Title</label>
+                                <input type="text" class="form-control" id="title" th:field="*{title}" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" th:field="*{description}" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="prepTime" class="form-label">Prep Time (minutes)</label>
+                                    <input type="number" class="form-control" id="prepTime" th:field="*{prepTime}" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="cookTime" class="form-label">Cook Time (minutes)</label>
+                                    <input type="number" class="form-control" id="cookTime" th:field="*{cookTime}" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="servings" class="form-label">Servings</label>
+                                    <input type="number" class="form-control" id="servings" th:field="*{servings}" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="difficulty" class="form-label">Difficulty</label>
+                                    <select class="form-control" id="difficulty" th:field="*{difficulty}">
+                                        <option value="">Select Difficulty</option>
+                                        <option th:each="diff : ${difficulties}" th:value="${diff}" th:text="${diff}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="calories" class="form-label">Calories (per serving)</label>
+                                    <input type="number" class="form-control" id="calories" th:field="*{calories}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Ingredients (one per line)</label>
+                                <textarea class="form-control" name="ingredientsText" rows="5" placeholder="1 cup quinoa&#10;2 cups vegetable broth&#10;1 bell pepper, diced"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Instructions (one per line)</label>
+                                <textarea class="form-control" name="instructionsText" rows="5" placeholder="Rinse quinoa thoroughly&#10;Bring broth to boil&#10;Add quinoa and simmer for 15 minutes"></textarea>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Create Recipe
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
