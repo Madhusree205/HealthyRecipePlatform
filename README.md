@@ -249,21 +249,7 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Team
-
-- **Developer**: Your Name
-- **Academic Year**: 2025-2026 (Odd Semester)
-- **Project**: Semester End Project Examination
-
-## 📞 Support
-
-For support and questions:
-- Create an issue on GitHub
-- Email: support@healthyrecipeplatform.com
 
 ## 🔄 Version History
 
